@@ -27,11 +27,11 @@ echo "==> Building Linux executable with PyInstaller..."
     --windowed \
     --onefile \
     --name "CPU-Scheduler-Simulator" \
-    --paths "." \
-    --add-data "src/styles/theme.qss:src/styles" \
+    --paths "${PROJECT_ROOT}" \
+    --add-data "${PROJECT_ROOT}/src/styles/theme.qss:src/styles" \
     --workpath "build/linux" \
     --specpath "build/linux" \
     --distpath "dist/linux" \
-    src/main.py
+    "${PROJECT_ROOT}/src/main.py"
 
 echo "==> Build complete: ${PROJECT_ROOT}/dist/linux/CPU-Scheduler-Simulator"
