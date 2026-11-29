@@ -28,12 +28,25 @@ if errorlevel 1 (
     if errorlevel 1 exit /b 1
 )
 
-echo ==^> Building Windows executable with PyInstaller...
+REM Optional first argument: --onefile (default) or --onedir
+set "BUNDLE_MODE=--onefile"
+if not "%~1"=="" (
+    if /I "%~1"=="--onefile" (
+        set "BUNDLE_MODE=--onefile"
+    ) else if /I "%~1"=="--onedir" (
+        set "BUNDLE_MODE=--onedir"
+    ) else (
+        echo Usage: %~nx0 [--onefile^|--onedir]
+        exit /b 1
+    )
+)
+
+echo ==^> Building Windows executable (%BUNDLE_MODE%) with PyInstaller...
 "%PYTHON_BIN%" -m PyInstaller ^
     --noconfirm ^
     --clean ^
     --windowed ^
-    --onefile ^
+    %BUNDLE_MODE% ^
     --name "CPU-Scheduler-Simulator" ^
     --paths "." ^
     --add-data "src\styles\theme.qss;src\styles" ^
@@ -44,5 +57,9 @@ echo ==^> Building Windows executable with PyInstaller...
 
 if errorlevel 1 exit /b 1
 
-echo ==^> Build complete: %PROJECT_ROOT%\dist\windows\CPU-Scheduler-Simulator.exe
+if /I "%BUNDLE_MODE%"=="--onefile" (
+    echo ==^> Build complete: %PROJECT_ROOT%\dist\windows\CPU-Scheduler-Simulator.exe
+) else (
+    echo ==^> Build complete: %PROJECT_ROOT%\dist\windows\CPU-Scheduler-Simulator\CPU-Scheduler-Simulator.exe
+)
 endlocal

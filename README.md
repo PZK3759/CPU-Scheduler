@@ -188,9 +188,22 @@ REM Make sure your virtual environment is set up with requirements.txt installed
 build_scripts\build_windows.bat
 ```
 
-- **Output:** `dist\windows\CPU-Scheduler-Simulator.exe`
-- **Run it:** Double-click `dist\windows\CPU-Scheduler-Simulator.exe` or run it from a terminal:
+- **Optional bundle mode:** Pass `--onefile` (default) for a single `.exe` or `--onedir` for a folder bundle:
+  ```bat
+  build_scripts\build_windows.bat --onedir
+  ```
+- **Output:** `dist\windows\CPU-Scheduler-Simulator.exe` (or `dist\windows\CPU-Scheduler-Simulator\CPU-Scheduler-Simulator.exe` for `--onedir`)
+- **Run it:** Double-click the `.exe` or run it from a terminal:
   ```bat
   .\dist\windows\CPU-Scheduler-Simulator.exe
   ```
+
+### Automated Windows Builds (GitHub Actions)
+
+The workflow in `.github/workflows/build-windows.yml` runs tests and builds the Windows executable automatically on `windows-latest`:
+
+- **Automatic trigger:** Runs on every `push` to `main` (produces a single-file `--onefile` executable).
+- **Manual trigger:** Open the **Actions** tab on GitHub → select **Build Windows Executable** → click **Run workflow**, choose the target branch, and toggle **Build as a single-file executable (`--onefile`)** (`true` for `--onefile`, `false` for `--onedir`).
+- **Artifacts:** Download the built package from the workflow run's **Artifacts** section (`CPU-Scheduler-Simulator-windows-onefile` or `CPU-Scheduler-Simulator-windows-onedir`).
+
 

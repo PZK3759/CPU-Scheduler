@@ -1,0 +1,71 @@
+name: Build Windows Executable
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      onefile:
+        description: "Build as a single-file executable (--onefile)"
+        type: boolean
+        required: true
+        default: true
+
+jobs:
+  build-windows:
+    name: Build Windows Executable
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Run unit tests
+        run: pytest tests/test_algorithms.py -v
+
+      - name: Build Windows executable
+        shell: pwsh
+        run: |
+          $mode = if ("${{ github.event_name }}" -eq "push" -or "${{ inputs.onefile }}" -eq "true") {
+            "--onefile"
+          } else {
+            "--onedir"
+          }
+          Write-Host "Building Windows executable with $mode..."
+          cmd /c "build_scripts\build_windows.bat $mode"
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      - name: Verify build output
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "push" -or "${{ inputs.onefile }}" -eq "true") {
+            $target = "dist/windows/CPU-Scheduler-Simulator.exe"
+          } else {
+            $target = "dist/windows/CPU-Scheduler-Simulator/CPU-Scheduler-Simulator.exe"
+          }
+          if (-not (Test-Path $target)) {
+            Write-Error "Expected executable not found at $target"
+            exit 1
+          }
+          Get-Item $target
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CPU-Scheduler-Simulator-windows-${{ (github.event_name == 'push' || inputs.onefile) && 'onefile' || 'onedir' }}
+          path: dist/windows/
+          if-no-files-found: error
