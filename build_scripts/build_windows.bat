@@ -48,12 +48,12 @@ echo ==^> Building Windows executable (%BUNDLE_MODE%) with PyInstaller...
     --windowed ^
     %BUNDLE_MODE% ^
     --name "CPU-Scheduler-Simulator" ^
-    --paths "." ^
-    --add-data "src\styles\theme.qss;src\styles" ^
+    --paths "%PROJECT_ROOT%" ^
+    --add-data "%PROJECT_ROOT%\src\styles\theme.qss;src\styles" ^
     --workpath "build\windows" ^
     --specpath "build\windows" ^
     --distpath "dist\windows" ^
-    src\main.py
+    "%PROJECT_ROOT%\src\main.py"
 
 if errorlevel 1 exit /b 1
 

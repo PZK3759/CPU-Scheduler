@@ -27,11 +27,11 @@ echo "==> Building macOS .app bundle with PyInstaller..."
     --windowed \
     --name "CPU-Scheduler-Simulator" \
     --osx-bundle-identifier "com.oslab.cpuscheduler" \
-    --paths "." \
-    --add-data "src/styles/theme.qss:src/styles" \
+    --paths "${PROJECT_ROOT}" \
+    --add-data "${PROJECT_ROOT}/src/styles/theme.qss:src/styles" \
     --workpath "build/macos" \
     --specpath "build/macos" \
     --distpath "dist/macos" \
-    src/main.py
+    "${PROJECT_ROOT}/src/main.py"
 
 echo "==> Build complete: ${PROJECT_ROOT}/dist/macos/CPU-Scheduler-Simulator.app"
