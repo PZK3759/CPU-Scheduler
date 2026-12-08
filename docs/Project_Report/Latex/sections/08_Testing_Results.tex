@@ -1,0 +1,110 @@
+% ============================================================
+% CHAPTER 8 | TESTING AND RESULTS
+% ============================================================
+\section{Testing and Results}
+
+\subsection{Unit Testing}
+Unit tests are implemented in \texttt{tests/test\_algorithms.py} using Python's \texttt{unittest} framework. The tests cover:
+
+\begin{table}[H]
+\centering
+\small
+\caption{Test cases and coverage}
+\label{tab:testcases}
+\begin{tabular}{@{}L{7.5cm}L{7.5cm}@{}}
+\toprule
+\rowcolor{tblhead}\tblhdr{Test Case} & \tblhdr{Coverage} \\
+\midrule
+test\_fcfs\_standard & FCFS non-preemptive scheduling, metrics, Gantt blocks \\
+test\_sjf\_non\_preemptive & SJF algorithm, shortest job selection \\
+test\_srtf\_preemptive & SRTF preemption, remaining time selection \\
+test\_priority\_non\_preemptive & Priority NP, priority-based selection \\
+test\_priority\_preemptive & Priority P, preemption by higher priority \\
+test\_round\_robin\_quantum\_2 & Round Robin with Q=2, quantum expiry, re-queuing \\
+test\_idle\_gaps\_across\_all\_algorithms & IDLE intervals, CPU utilization with gaps \\
+test\_tie\_breaking\_natural\_pid\_and\_arrival & Deterministic tie-breaking (P2 before P10) \\
+test\_tick\_snapshots\_consistency & TickSnapshot consistency with final results \\
+test\_compare\_all\_does\_not\_mutate\_inputs & Input immutability across all algorithms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All tests pass successfully, confirming correctness of:
+\begin{itemize}[leftmargin=*]
+    \item All six scheduling algorithms
+    \item Idle-gap handling and CPU utilization calculation
+    \item Deterministic tie-breaking (natural PID order)
+    \item Tick-snapshot consistency with final aggregate metrics
+    \item Input immutability (compare\_all does not mutate input processes)
+\end{itemize}
+
+\subsection{Sample Test Execution}
+A sample execution using the predefined sample processes (\texttt{P1: AT=0, BT=5, Pri=2}; \texttt{P2: AT=1, BT=4, Pri=1}; \texttt{P3: AT=2, BT=2, Pri=3}; \texttt{P4: AT=4, BT=6, Pri=2}) with Round Robin (Q=2) produces the following results:
+
+\begin{table}[H]
+\centering
+\caption{Sample results: Round Robin Q=2}
+\label{tab:sample_rr}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\rowcolor{tblhead}\textbf{PID} & \textbf{AT} & \textbf{BT} & \textbf{Pri} & \textbf{CT} & \textbf{TAT} & \textbf{WT} & \textbf{RT} \\
+\midrule
+P1 & 0 & 5 & 2 & 13 & 13 & 8 & 0 \\
+P2 & 1 & 4 & 1 & 12 & 11 & 7 & 1 \\
+P3 & 2 & 2 & 3 & 6 & 4 & 2 & 2 \\
+P4 & 4 & 6 & 2 & 17 & 13 & 7 & 4 \\
+\midrule
+\textbf{Average} & --- & --- & --- & 12.00 & 10.25 & 6.00 & 1.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+CPU Utilization: 100.0\% (no idle gaps in this workload).
+
+\subsection{Actual Output and Observations}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/screenshots/setup-page.png}
+\caption{Screenshot of the Setup Page showing algorithm configuration and process entry.}
+\label{fig:setup_screenshot}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/screenshots/execution-page.png}
+\caption{Screenshot of the Execution Page showing real-time tick-by-tick playback with live Gantt chart and KPI cards.}
+\label{fig:execution_screenshot}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/screenshots/results-page.png}
+\caption{Screenshot of the Results Page showing selected run metrics .}
+\label{fig:results_screenshot}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/screenshots/comparison-page.png}
+	\caption{Screenshot of the Comparison Page showing all-algorithm comparison.}
+	\label{fig:comparison_screenshot}
+\end{figure}
+
+\textbf{Observations:}
+\begin{itemize}[leftmargin=*]
+    \item Preemptive algorithms (SRTF, Priority-P, RR) produce more context switches than non-preemptive algorithms.
+    \item SJF and SRTF generally minimize average waiting time but may starve longer processes.
+    \item Round Robin provides fairness at the cost of more context switches, especially with small time quanta.
+    \item IDLE gaps appear when no process has arrived yet, reducing CPU Utilization.
+    \item The deterministic tie-breaking ensures consistent results across repeated runs with the same input.
+\end{itemize}
+
+\subsection{Discussion of Results}
+The simulation results confirm standard OS scheduling theory:
+\begin{itemize}[leftmargin=*]
+    \item FCFS is simple but can lead to high average waiting times when short processes arrive after long ones (convoy effect).
+    \item SJF minimizes average waiting time among non-preemptive algorithms but requires knowledge of burst times in advance.
+    \item SRTF is optimal for minimizing average waiting time among preemptive algorithms but can cause starvation for long processes.
+    \item Priority scheduling allows important processes to execute first but may starve low-priority processes.
+    \item Round Robin provides good response time for interactive systems but has higher context-switch overhead with small quanta.
+\end{itemize}

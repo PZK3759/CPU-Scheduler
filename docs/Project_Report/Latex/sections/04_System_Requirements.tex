@@ -1,0 +1,72 @@
+% ============================================================
+% CHAPTER 4 | SYSTEM REQUIREMENTS
+% ============================================================
+\section{System Requirements}
+
+\subsection{Hardware Requirements}
+The minimum recommended hardware configuration to set up and run the CPU Scheduling Algorithm Simulator successfully is:
+\begin{table}[H]
+\centering
+\caption{Minimum hardware requirements}
+\label{tab:hardware}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\rowcolor{tblhead}\textbf{Component} & \textbf{Minimum Requirement} \\
+\midrule
+Processor & Any modern 64-bit CPU (single core sufficient) \\
+Memory (RAM) & 4 GB \\
+Storage & 500 MB free disk space \\
+Display & 1280 $\times$ 800 or higher resolution \\
+Input & Keyboard and mouse \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Software Requirements}
+The minimum recommended software configuration is:
+\begin{table}[H]
+\centering
+\caption{Minimum software requirements}
+\label{tab:software}
+\begin{tabular}{@{}L{3.5cm}L{11.5cm}@{}}
+\toprule
+\rowcolor{tblhead}\tblhdr{Component} & \tblhdr{Minimum Requirement} \\
+\midrule
+Operating System & Linux, macOS, or Windows \\
+Python & 3.10 or higher \\
+GUI Toolkit & PySide6 $\geq$ 6.5.0 \\
+Testing & pytest $\geq$ 7.0.0 (optional, for unit tests) \\
+Packaging & PyInstaller (for standalone executables) \\
+Terminal / Shell & Bash (Linux/macOS) or PowerShell / Command Prompt (Windows) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Programming Language and Development Tools}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Programming Language:} Python 3.10+
+    \item \textbf{GUI Library:} PySide6 (Qt for Python) 6.5.0+
+    \item \textbf{Testing Framework:} pytest / unittest
+    \item \textbf{Build / Packaging:} PyInstaller for standalone executables
+    \item \textbf{Version Control:} Git with GitHub
+    \item \textbf{Code Editor / IDE:} VS Code, PyCharm, or any Python-capable editor
+    \item \textbf{Operating System (Development):} Fedora 45
+\end{itemize}
+
+\subsection{Required Libraries and Packages}
+The project requires the following Python packages (specified in \texttt{requirements.txt}):
+\begin{table}[H]
+\centering
+\caption{Required Python packages}
+\label{tab:packages}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\rowcolor{tblhead}\textbf{Package} & \textbf{Version} \\
+\midrule
+PySide6 & $\geq$ 6.5.0 \\
+pytest & $\geq$ 7.0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+PySide6 provides the Qt widgets (\texttt{QStackedWidget}, \texttt{QTableWidget}, \texttt{QTimer}, \texttt{QScrollArea}, \texttt{QPainter}) and the QSS stylesheet theming system used for the graphical user interface.

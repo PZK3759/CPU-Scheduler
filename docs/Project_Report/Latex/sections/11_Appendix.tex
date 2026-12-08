@@ -1,0 +1,88 @@
+% ============================================================
+% APPENDIX
+% ============================================================
+\section{Appendix}
+
+\subsection{Complete Source Code}
+The complete source code is organized as follows:
+
+\begin{verbatim}
+CPU_Scheduler/
++--- requirements.txt
++--- README.md
++--- build_scripts/
+|   +--- build_linux.sh
+|   +--- build_macos.sh
+|   `---- build_windows.bat
++--- src/
+|   +--- main.py
+|   +--- core/
+|   |   +--- __init__.py
+|   |   +--- models.py
+|   |   +--- algorithms.py
+|   |   `---- engine.py
+|   +--- ui/
+|   |   +--- __init__.py
+|   |   +--- main_window.py
+|   |   +--- setup_page.py
+|   |   +--- execution_page.py
+|   |   +--- results_page.py
+|   |   `---- widgets/
+|   |       +--- __init__.py
+|   |       +--- palette.py
+|   |       +--- gantt_widget.py
+|   |       `---- kpi_card.py
+|   `---- styles/
+|       `---- theme.qss
+`---- tests/
+    `---- test_algorithms.py
+\end{verbatim}
+
+Key source files:
+\begin{itemize}[leftmargin=*]
+    \item \texttt{src/main.py} --- Application entry point
+    \item \texttt{src/core/engine.py} --- Tick-by-tick simulation engine
+    \item \texttt{src/core/models.py} --- Data models (Process, GanttBlock, TickSnapshot, etc.)
+    \item \texttt{src/core/algorithms.py} --- Algorithm definitions and helpers
+    \item \texttt{src/ui/main\_window.py} --- Main window with 3-step workflow
+    \item \texttt{src/ui/setup\_page.py} --- Setup page (algorithm/process configuration)
+    \item \texttt{src/ui/execution\_page.py} --- Execution page (real-time playback)
+    \item \texttt{src/ui/results\_page.py} --- Results page (metrics and comparison)
+    \item \texttt{src/styles/theme.qss} --- QSS theme stylesheet
+    \item \texttt{tests/test\_algorithms.py} --- Unit tests
+\end{itemize}
+
+The full source code is available in the project's GitHub repository and should be submitted along with this report.
+
+\subsection{Additional Screenshots}
+Additional screenshots demonstrating the project execution are referenced as placeholders and should be inserted manually:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/screenshots/setup-page.png}
+\caption{Additional screenshot: Setup Page with process table.}
+\label{fig:appendix_setup}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/screenshots/execution-page.png}
+\caption{Additional screenshot: Execution Page with animated Gantt chart.}
+\label{fig:appendix_execution}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/screenshots/results-page.png}
+\caption{Additional screenshot: Results Page.}
+\label{fig:appendix_results}
+\end{figure}
+
+\subsection{Supporting Materials}
+Additional supporting materials include:
+\begin{itemize}[leftmargin=*]
+    \item PyInstaller build scripts for Linux, macOS, and Windows
+    \item GitHub Actions workflow for automated Windows builds
+    \item README.md with setup and running instructions
+    \item DESIGN.md design system documentation
+\end{itemize}

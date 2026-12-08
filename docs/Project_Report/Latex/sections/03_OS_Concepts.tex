@@ -1,0 +1,42 @@
+% ============================================================
+% CHAPTER 3 | REQUIRED OPERATING SYSTEM CONCEPTS
+% ============================================================
+\section{Required Operating System Concepts}
+
+This chapter explains the operating system concepts that are directly relevant to the CPU Scheduling Algorithm Simulator project.
+
+\subsection{CPU Scheduling}
+CPU scheduling is the core OS concept applied in this project. The operating system's CPU scheduler is responsible for deciding which process in the ready queue gets access to the CPU, for how long, and in what order. The simulator implements six classic scheduling algorithms:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{First-Come First-Served (FCFS):} A non-preemptive algorithm where processes are executed in the order of their arrival time. Simple but can suffer from the convoy effect.
+    \item \textbf{Shortest Job First (SJF):} A non-preemptive algorithm that selects the process with the shortest burst time next. Minimizes average waiting time but can starve long processes.
+    \item \textbf{Shortest Remaining Time First (SRTF):} The preemptive version of SJF. If a new process arrives with a shorter remaining burst time than the currently running process, the CPU is preempted.
+    \item \textbf{Priority Scheduling (Non-Preemptive):} Processes are selected based on priority (lower numeric value = higher priority). Once started, a process runs to completion.
+    \item \textbf{Priority Scheduling (Preemptive):} Similar to non-preemptive priority, but a higher-priority process arriving while another is running will preempt the CPU.
+    \item \textbf{Round Robin (Preemptive):} Each process gets a fixed time quantum. If a process does not complete within its quantum, it is preempted and moved to the tail of the ready queue.
+\end{itemize}
+
+\subsection{Process and Thread Management}
+Each process in the simulator is represented by attributes including Process ID (PID), Arrival Time (AT), Burst Time (BT), and Priority. The engine manages process states (arrived, ready, running, completed) and tracks metrics such as first start time, completion time, turnaround time, waiting time, and response time for each process.
+
+\subsection{Preemption and Context Switching}
+Preemptive algorithms (SRTF, Preemptive Priority, Round Robin) can interrupt a running process and switch to another. Each preemption constitutes a context switch. The simulator tracks and displays context switches in the event dispatcher log during execution.
+
+\subsection{Performance Metrics}
+The following scheduling performance metrics are computed for each process:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\(\mathrm{CT}\)   & \(= \mbox{Completion Time}\) \\
+\(\mathrm{TAT}\)  & \(= \mathrm{CT} - \mathrm{AT}\) \\
+\(\mathrm{WT}\)   & \(= \mathrm{TAT} - \mathrm{BT}\) \\
+\(\mathrm{RT}\)   & \(= \mbox{First Start Time} - \mathrm{AT}\) \\
+\(\mathrm{CPU\ Utilization}\) & \(= \frac{\mbox{busy ticks}}{\mbox{total ticks}} \times 100\%\)
+\end{tabular}
+\end{center}
+
+\subsection{Tie-Breaking and Determinism}
+When multiple processes are equally eligible for the CPU, the simulator applies deterministic tie-breaking: earlier arrival time wins, and ties are broken by natural PID order (P2 before P10). This ensures reproducible results across runs.
+
+\subsection{Idle Time}
+When no process has arrived or no process is in the ready queue, the CPU remains idle. The simulator represents idle periods as IDLE blocks in the Gantt chart and accounts for them in CPU Utilization calculations.
