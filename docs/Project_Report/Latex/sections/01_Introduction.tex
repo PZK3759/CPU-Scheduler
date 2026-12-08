@@ -1,0 +1,24 @@
+% ============================================================
+% CHAPTER 1 | INTRODUCTION
+% ============================================================
+\section{Introduction}
+
+\subsection{Brief Overview of the Project}
+The CPU Scheduling Algorithm Simulator is a desktop application developed using Python 3.10+ and PySide6 (Qt for Python). It simulates, visualizes, and benchmarks six classic operating-system CPU scheduling algorithms --- First-Come First-Served (FCFS), Shortest Job First (SJF), Shortest Remaining Time First (SRTF), Non-Preemptive Priority, Preemptive Priority, and Round Robin --- on a tick-by-tick basis. The application provides a graphical user interface where users can configure processes, select a scheduling algorithm, observe animated tick-by-tick execution through a live Gantt chart, and analyze performance metrics such as Completion Time, Turnaround Time, Waiting Time, Response Time, and CPU Utilization.
+
+\subsection{Background and Motivation}
+CPU scheduling is a fundamental function of every operating system. The scheduler decides which process gets access to the CPU, for how long, and in what order. Different scheduling algorithms optimize for different performance metrics --- some minimize average waiting time, some minimize average turnaround time, some ensure fairness, and some prioritize responsiveness for interactive tasks.
+
+Despite its importance, students often struggle to visualize how scheduling algorithms behave dynamically. Traditional teaching methods rely on static textbook examples and hand-computed Gantt charts, which do not capture the dynamic, preemptive nature of algorithms such as SRTF, Preemptive Priority, and Round Robin. Without an interactive visual simulator, it is difficult to observe exactly how the CPU switches between processes at every tick, compare multiple algorithms on the same workload, or understand how parameters such as time quantum or priority values affect the outcome.
+
+This project addresses that gap by providing a dedicated desktop simulator that makes CPU scheduling behavior visible, measurable, and comparable.
+
+\subsection{Description of the Problem Being Addressed}
+The problem this project solves is the lack of an accessible, interactive, offline-capable tool for learning and comparing CPU scheduling algorithms. Existing approaches have several limitations:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Static textbook examples:} Hand-drawn Gantt charts are error-prone for preemptive algorithms, do not scale to many processes, and cannot show idle gaps dynamically.
+    \item \textbf{Limited online simulators:} Many web-based simulators support only 2--4 algorithms, lack preemptive variants or configurable time quantum, require an internet connection, and do not offer animated tick-by-tick playback.
+    \item \textbf{Production OS schedulers:} Real operating system schedulers (e.g., Linux CFS) are deeply embedded in the kernel and are too complex for students to observe tick-by-tick behavior in real time.
+\end{itemize}
+
+The CPU Scheduling Algorithm Simulator fills this gap by combining six scheduling algorithms (including preemptive variants), a strict engine/UI decoupling with a pure-Python simulation core, animated tick-by-tick playback with live KPI cards, side-by-side algorithm comparison, and cross-platform desktop distribution --- all in a single offline-capable application.

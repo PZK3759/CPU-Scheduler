@@ -1,0 +1,32 @@
+% ============================================================
+% CHAPTER 9 | LIMITATIONS AND FUTURE IMPROVEMENTS
+% ============================================================
+\section{Limitations and Future Improvements}
+
+\subsection{Current Limitations of the Project}
+Despite its strengths, the simulator has several limitations:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Single CPU only:} The simulator models a single-core vCPU. Multi-core scheduling, CPU affinity, simultaneous multithreading (SMT), and NUMA are not supported.
+    \item \textbf{No I/O or blocking:} Processes are purely CPU-bound. There is no modeling of I/O requests, blocking states, or I/O-bound versus CPU-bound process mixes.
+    \item \textbf{Static priorities:} Priority values are static per process; there is no aging, priority inversion handling, or dynamic priority adjustment.
+    \item \textbf{No persistent storage:} Process sets and benchmark results are not saved between sessions. There is no database or file-based save/load feature.
+    \item \textbf{No user accounts or login:} The tool is single-user with no authentication or access control.
+    \item \textbf{Deterministic only:} The simulator does not model random arrival patterns or stochastic workloads; all inputs are manually specified.
+    \item \textbf{Integer quantum only:} The Round Robin time quantum is an integer number of ticks (1--999); fractional quanta are not supported.
+    \item \textbf{No real OS integration:} This is a standalone educational simulator, not an actual operating system scheduler. It does not schedule real system processes.
+\end{itemize}
+
+\subsection{Possible Improvements or Additional Features}
+The following enhancements can be considered for future versions:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Multi-core / multi-CPU simulation:} Extend the engine to model multiple CPU cores with per-core run queues and load balancing.
+    \item \textbf{I/O and blocking states:} Add I/O bursts, blocked/waiting states, and I/O-bound process mixes.
+    \item \textbf{Multi-level Feedback Queue (MLFQ):} Implement the MLFQ algorithm used by many general-purpose operating systems.
+    \item \textbf{Real-time scheduling:} Add rate-monotonic and earliest-deadline-first (EDF) scheduling.
+    \item \textbf{Persistence:} Add save/load of process sets and benchmark history (e.g., SQLite or JSON).
+    \item \textbf{Custom workload generation:} Random or synthetic process generators for stress-testing algorithms.
+    \item \textbf{Export results:} Export Gantt charts and metrics tables to PNG, PDF, or CSV.
+    \item \textbf{Dark mode theme:} Add a dark-theme variant of the QSS stylesheet.
+    \item \textbf{User accounts and login:} Add authentication and role-based access for multi-user lab environments.
+    \item \textbf{Algorithm explanations:} Add per-algorithmic pedagogical annotations explaining scheduling decisions.
+\end{itemize}

@@ -1,0 +1,91 @@
+% ============================================================
+% CHAPTER 6 | IMPLEMENTATION
+% ============================================================
+\section{Implementation}
+
+\subsection{Explanation of the Implementation Approach}
+The application is built using Python 3.10+ and PySide6 (Qt for Python). The implementation follows a strict engine/user-interface decoupling principle:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Simulation Core (\texttt{src/core/}):} A pure-Python package with zero Qt dependencies. It pre-computes the entire simulation and returns plain Python dataclasses. This makes the engine independently testable and portable.
+    \item \textbf{Presentation Layer (\texttt{src/ui/}):} A PySide6-based GUI that consumes pre-computed simulation results for playback and display. The UI never mutates engine state.
+    \item \textbf{Styling (\texttt{src/styles/theme.qss}):} A QSS theme defining a forest green primary accent (\#0E5224), monospaced typography for metrics, and a clean desktop-utility aesthetic.
+    \item \textbf{Entry Point (\texttt{src/main.py}):} Bootstraps the QApplication, loads the QSS theme, and launches the main window.
+\end{itemize}
+
+\subsection{Description of Important Functions and Modules}
+\begin{table}[H]
+\centering
+\small
+\caption{Project modules and their responsibilities}
+\label{tab:modules}
+\begin{tabular}{@{}L{5.2cm}L{9.8cm}@{}}
+\toprule
+\rowcolor{tblhead}\tblhdr{Module} & \tblhdr{Responsibility} \\
+\midrule
+\path{src/main.py} & Application entry point; bootstraps QApplication, loads QSS theme, launches MainWindow. \\
+\path{src/core/models.py} & Immutable data models: Process, GanttBlock, TickSnapshot, ProcessResult, SimulationResult. \\
+\path{src/core/algorithms.py} & Algorithm enum, labels, preemption/priority/quantum flags, natural PID sort key. \\
+\path{src/core/engine.py} & Tick-by-tick simulation runner (\path{run\_simulation}) and all-algorithm comparison (\path{compare\_all}). \\
+\path{src/ui/main\_window.py} & Main window: header, 3-step indicator, QStackedWidget, footer, page navigation. \\
+\path{src/ui/setup\_page.py} & Page 1: algorithm/quantum config, process table, validation, Execute CTA. \\
+\path{src/ui/execution\_page.py} & Page 2: QTimer playback, live status cards, animated Gantt chart, event log, KPI cards. \\
+\path{src/ui/results\_page.py} & Page 3: Selected Run and Compare All Algorithms tabs, final KPIs, breakdown table. \\
+\path{src/ui/widgets/gantt\_widget.py} & Custom QPainter Gantt chart inside QScrollArea with color legend. \\
+\path{src/ui/widgets/kpi\_card.py} & Compact telemetry metric card for KPI display. \\
+\path{src/ui/widgets/palette.py} & Process color spectrum derived from the design system. \\
+\path{tests/test\_algorithms.py} & Unit tests for all 6 algorithms, idle gaps, tie-breaking, input immutability. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Key functions:
+\begin{itemize}[leftmargin=*]
+    \item \texttt{run\_simulation(processes, algorithm, time\_quantum)} --- Pre-computes a complete tick-by-tick simulation and returns a \texttt{SimulationResult}.
+    \item \texttt{compare\_all(processes, time\_quantum)} --- Runs all six algorithms on deep-copied inputs and returns a dictionary of results.
+    \item \texttt{collect\_processes()} --- Validates table rows and returns \texttt{Process} instances or an error message.
+    \item \texttt{start\_simulation(result)} --- Loads a \texttt{SimulationResult} and begins QTimer tick playback.
+\end{itemize}
+
+\subsection{How OS Concepts Are Implemented}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{CPU Scheduling:} All six algorithms are implemented in \texttt{engine.py} with a unified tick-by-tick loop. Each algorithm's selection policy is applied in \texttt{\_sort\_ready\_queue()} (for non-RR) or the RR queue management logic.
+    \item \textbf{Preemption:} Preemptive algorithms (SRTF, Priority-P, RR) return the running process to the ready queue when a higher-priority process arrives or a quantum expires.
+    \item \textbf{Context Switching:} The event dispatcher log tracks context switches when the running process changes due to preemption, quantum expiry, or completion.
+    \item \textbf{Process Metrics:} Completion Time, Turnaround Time, Waiting Time, and Response Time are computed per process in \texttt{models.py} and aggregated in \texttt{engine.py}.
+    \item \textbf{CPU Utilization:} Computed as (busy ticks / total ticks) $\times$ 100\% and updated every tick.
+\end{itemize}
+
+\subsection{Important Code Snippets with Explanations}
+\textbf{Tick-by-tick simulation loop (\texttt{src/core/engine.py}):}
+\begin{verbatim}
+while completed_count < total_processes:
+    arrivals = arrivals_by_tick.get(t, [])
+    
+    # Queue management based on algorithm
+    if algorithm == ROUND_ROBIN:
+        # FIFO queue with quantum expiry handling
+    else:
+        # Ready pool with sorting by algorithm policy
+    
+    # Execute one tick
+    if current is not None:
+        current.remaining_time -= 1
+        if current.remaining_time == 0:
+            current.completion_time = t + 1
+            completed_count += 1
+    
+    # Capture snapshot after each tick
+    snapshots.append(TickSnapshot(...))
+    t = t + 1
+\end{verbatim}
+
+This loop runs one tick at a time, manages the ready queue according to the selected algorithm, executes the running process, and captures an immutable snapshot after every tick for the UI to display.
+
+\textbf{Process result computation (\texttt{src/core/engine.py}):}
+\begin{verbatim}
+tat = proc.completion_time - proc.arrival_time
+wt = tat - proc.burst_time
+rt = proc.first_start_time - proc.arrival_time
+\end{verbatim}
+
+These formulas implement the standard OS scheduling metric definitions: Turnaround Time = CT $-$ AT, Waiting Time = TAT $-$ BT, Response Time = First Start $-$ AT.

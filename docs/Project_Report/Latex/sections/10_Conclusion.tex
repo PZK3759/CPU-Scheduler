@@ -1,0 +1,18 @@
+% ============================================================
+% CHAPTER 10 | CONCLUSION
+% ============================================================
+\section{Conclusion}
+
+The CPU Scheduling Algorithm Simulator was successfully developed as a desktop application that simulates, visualizes, and benchmarks six classic CPU scheduling algorithms --- First-Come First-Served (FCFS), Shortest Job First (SJF), Shortest Remaining Time First (SRTF), Non-Preemptive Priority, Preemptive Priority, and Round Robin --- tick-by-tick.
+
+The project achieves its objective of providing an interactive, visual tool for learning and comparing CPU scheduling algorithms. Key achievements include:
+\begin{itemize}[leftmargin=*]
+    \item A strict engine/UI decoupling with a pure-Python simulation core that is fully testable independent of Qt.
+    \item A three-step guided workflow (Setup $\rightarrow$ Execution $\rightarrow$ Results) that provides an intuitive learning experience.
+    \item Animated visualization of process execution with color-coded Gantt charts, live KPI cards, and an event dispatcher log.
+    \item Side-by-side comparison of all six algorithms on identical workloads with highlighting on the best Average TAT and Average WT.
+    \item Cross-platform standalone executables for Linux, macOS, and Windows via PyInstaller.
+    \item Comprehensive unit tests verifying correctness of all algorithms, idle-gap handling, tie-breaking, and input immutability.
+\end{itemize}
+
+Through this project, significant knowledge was gained in operating system concepts (CPU scheduling, preemption, context switching, performance metrics), desktop application development with PySide6, software architecture (layered decoupled design), and software testing. The simulator bridges the gap between static textbook theory and dynamic system behavior, making CPU scheduling concepts visible, measurable, and comparable.

@@ -1,0 +1,18 @@
+% ============================================================
+% ABSTRACT
+% ============================================================
+\chapter*{Abstract}
+\phantomsection
+\addcontentsline{toc}{chapter}{Abstract}
+
+The CPU Scheduling Algorithm Simulator is a desktop application built with Python 3.10+ and PySide6 that simulates, visualizes, and benchmarks six classic operating-system CPU scheduling algorithms --- First-Come First-Served (FCFS), Shortest Job First (SJF), Shortest Remaining Time First (SRTF), Non-Preemptive Priority, Preemptive Priority, and Round Robin --- on a tick-by-tick basis. The project addresses the gap between static textbook examples of scheduling algorithms and the dynamic, interactive behavior learners need to observe.
+
+The simulator follows a strict engine/user-interface decoupling: a pure-Python simulation core (\texttt{src/core/}) with zero Qt dependencies pre-computes the entire tick-by-tick simulation, producing one \texttt{TickSnapshot} per tick, merged \texttt{GanttBlock} intervals, per-process metrics (Completion Time, Turnaround Time, Waiting Time, Response Time), and running averages. A PySide6-based presentation layer (\texttt{src/ui/}) drives playback over these pre-computed snapshots using a \texttt{QTimer} at 1x, 1.5x, or 2x speed, rendering live status cards, an animated custom \texttt{QPainter} Gantt chart inside a \texttt{QScrollArea}, five live KPI cards, and an event dispatcher log.
+
+The application offers a three-step guided workflow: (1) \textbf{Setup} --- algorithm and time-quantum configuration, process management with validation, and sample loading; (2) \textbf{Real-Time Execution} --- animated tick-by-tick playback with pause/resume/step controls; and (3) \textbf{Results \& Comparison} --- final KPIs, a full per-process breakdown table, and a side-by-side comparison of all six algorithms with green highlighting on the lowest Average Turnaround Time and Average Waiting Time.
+
+Unit tests in \texttt{tests/test\_algorithms.py} verify correctness of all six algorithms, idle-gap handling, deterministic tie-breaking, tick-snapshot consistency, and input immutability. PyInstaller build scripts provide cross-platform standalone executables for Linux, macOS, and Windows.
+
+\noindent\textbf{Keywords:} CPU Scheduling, FCFS, SJF, SRTF, Priority Scheduling, Round Robin, PySide6, Tick-by-Tick Simulation, Gantt Chart, Operating Systems.
+
+\clearpage

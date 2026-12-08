@@ -1,0 +1,177 @@
+\documentclass[12pt,a4paper]{report}
+
+% ================= PACKAGES =================
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{amssymb}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, shapes.geometric, positioning, fit, backgrounds, calc}
+\usepackage{ltmermaid}
+
+
+\tolerance=1000
+\emergencystretch=3em
+
+% ================= COLORS =================
+\definecolor{navy}{HTML}{1F4E79}
+\definecolor{gold}{HTML}{F2A93B}
+\definecolor{lightblue}{HTML}{EAF2FB}
+\definecolor{tblhead}{HTML}{1F4E79}
+
+% ================= SECTION NUMBERING (no chapters used) =================
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theHsection}{\arabic{section}}
+
+% ================= HEADINGS STYLE =================
+\titleformat{\chapter}[hang]{\normalfont\Huge\bfseries\color{navy}}{\thechapter}{20pt}{\Huge}
+\titleformat{\section}{\normalfont\Large\bfseries\color{navy}}{\thesection}{10pt}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{navy}}{\thesubsection}{8pt}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{navy}}{\thesubsubsection}{6pt}{}
+
+% ================= HEADER / FOOTER =================
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\small CPU Scheduling Algorithm Simulator}
+\fancyhead[R]{\small BUBT - CSE 210}
+\fancyfoot[C]{\thepage}
+
+% ================= HYPERLINKS =================
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=navy,
+  urlcolor=navy,
+  bookmarksopen=true,
+  pdftitle={Cancer Care: Doctor Appointment System -- Final Report},
+  pdfauthor={Abdullah Al Zahin}
+}
+
+% ================= TABLE HEADER MACRO =================
+\newcommand{\tblhdr}[1]{\textcolor{white}{\textbf{#1}}}
+\renewcommand{\arraystretch}{1.25}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+	\centering
+	\vspace*{0.3cm}
+	\includegraphics[width=3.8cm]{logo_bubt.png}\\[10pt]
+	{\Large \textbf{Bangladesh University of Business and Technology (BUBT)}}\\[4pt]
+	{\large Department of Computer Science and Engineering}\\[30pt]
+	\rule{\textwidth}{1pt}\\[14pt]
+	{\Huge \textbf{\color{navy}Final Report}}\\[10pt]
+	{\LARGE \textbf{CPU Scheduling Algorithm Simulator}}\\[10pt]
+	\rule{\textwidth}{1pt}\\[8pt]
+	{\large A Complete Project Report}\\[6pt]
+	{\large submitted in partial fulfillment of the requirements of the course}\\[10pt]
+	{\Large \textbf{Operating Systems Lab -- CSE 210}}\\[30pt]
+	
+	\textbf{Submitted By}\\[8pt]
+	\begin{tabular}{@{}lll@{}}
+		\toprule
+		\textbf{Name} & \textbf{ID} & \textbf{Intake} \\
+		\midrule
+		Abdullah Al Zahin & 20255203016 & 48 -- 1 \\
+		Tukajjiban        & 20255203008 & 48 -- 1 \\
+		Md Mosharof Khan  & 20255203009 & 48 -- 1 \\
+		Hafija Alam Rimi  & 20255203027 & 48 -- 1 \\
+		\bottomrule
+	\end{tabular}\\[30pt]
+	
+	\begin{minipage}{0.46\textwidth}
+		\centering
+		\textbf{Submitted To}\\[6pt]
+		Md. Shadman Sakib\\
+		Lecturer\\
+		Department of CSE, BUBT
+	\end{minipage}
+	\vspace{40pt}
+	
+	\vfill
+	%{\small Department of Computer Science and Engineering}\\
+	{\small Bangladesh University of Business and Technology (BUBT)}\\
+	{\small Rupnagar, Mirpur-2, Dhaka-1216, Bangladesh}
+\end{titlepage}
+
+% ============================================================
+% FRONT MATTER (roman page numbering)
+% ============================================================
+\pagenumbering{roman}
+
+% ============================================================
+% ABSTRACT
+% ============================================================
+\phantomsection
+\input{sections/00_Abstract.tex}
+
+% ============================================================
+% TABLE OF CONTENTS
+% ============================================================
+\phantomsection
+\addcontentsline{toc}{chapter}{Table of Contents}
+\tableofcontents
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+% ============================================================
+% SECTION CONTENT
+% ============================================================
+\input{sections/01_Introduction.tex}
+\clearpage
+\input{sections/02_Objectives.tex}
+\clearpage
+\input{sections/03_OS_Concepts.tex}
+\clearpage
+\input{sections/04_System_Requirements.tex}
+\clearpage
+\input{sections/05_System_Design.tex}
+\clearpage
+\input{sections/06_Implementation.tex}
+\clearpage
+\input{sections/07_Features.tex}
+\clearpage
+\input{sections/08_Testing_Results.tex}
+\clearpage
+\input{sections/09_Limitations.tex}
+\clearpage
+\input{sections/10_Conclusion.tex}
+\clearpage
+\input{sections/14_reference.tex}
+\clearpage
+\input{sections/11_Appendix.tex}
+
+
+\end{document}

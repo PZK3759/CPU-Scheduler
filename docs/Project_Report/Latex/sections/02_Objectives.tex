@@ -1,0 +1,29 @@
+% ============================================================
+% CHAPTER 2 | PROJECT OBJECTIVES
+% ============================================================
+\section{Project Objectives}
+
+\subsection{Main Purpose of the Project}
+The main purpose of this project is to develop a desktop application that simulates, visualizes, and benchmarks classic CPU scheduling algorithms, enabling students and instructors to observe and compare scheduling behavior in an interactive, tick-by-tick manner.
+
+\subsection{Specific Objectives and Expected Outcomes}
+The specific objectives of this project are:
+\begin{enumerate}[leftmargin=*]
+    \item To implement six CPU scheduling algorithms --- FCFS, SJF, SRTF, Non-Preemptive Priority, Preemptive Priority, and Round Robin --- in a deterministic, tick-by-tick simulation engine.
+    \item To decouple the simulation core from the user interface so that the scheduling logic is independent of Qt and can be tested separately.
+    \item To provide a three-step guided workflow: Setup (algorithm and process configuration), Real-Time Execution (animated playback with live KPIs), and Results \& Comparison (final metrics and side-by-side benchmarking).
+    \item To visualize each simulation as a color-coded Gantt chart that updates live as the CPU executes each tick, including IDLE intervals.
+    \item To compute and display per-process and aggregate performance metrics: Average Completion Time (CT), Average Turnaround Time (TAT), Average Waiting Time (WT), Average Response Time (RT), and CPU Utilization percentage.
+    \item To support configurable Round Robin time quantum and per-process priority values, with deterministic tie-breaking (earlier arrival time first, then natural PID order).
+    \item To deliver a cross-platform desktop application built with Python and PySide6, with unit tests covering all algorithms and build scripts for standalone executables.
+\end{enumerate}
+
+\textbf{Expected Outcomes:}
+\begin{itemize}[leftmargin=*]
+    \item A fully functional desktop simulator with a graphical user interface.
+    \item Correct implementation of all six scheduling algorithms verified by unit tests.
+    \item Animated visualization of process execution with live Gantt charts and KPI cards.
+    \item Side-by-side comparison of all algorithms on identical workloads.
+    \item Cross-platform standalone executables for Linux, macOS, and Windows.
+    \item A complete project report documenting design, implementation, testing, and results.
+\end{itemize}

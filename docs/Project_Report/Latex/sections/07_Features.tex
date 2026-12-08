@@ -1,0 +1,55 @@
+% ============================================================
+% CHAPTER 7 | FEATURES OF THE PROJECT
+% ============================================================
+\section{Features of the Project}
+
+The CPU Scheduling Algorithm Simulator includes the following major features and functionalities:
+
+\subsection{Six Scheduling Algorithms}
+The simulator supports six CPU scheduling algorithms with deterministic tie-breaking (earlier arrival time first, then lower PID):
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{FCFS} (First-Come, First-Served --- Non-Preemptive)
+    \item \textbf{SJF} (Shortest Job First --- Non-Preemptive)
+    \item \textbf{SRTF} (Shortest Remaining Time First --- Preemptive)
+    \item \textbf{Priority (Non-Preemptive)} --- lower numeric value = higher priority
+    \item \textbf{Priority (Preemptive)} --- lower numeric value = higher priority
+    \item \textbf{Round Robin (Preemptive)} --- configurable Time Quantum ($Q \geq 1$)
+\end{enumerate}
+
+\subsection{Three-Step Guided Workflow}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Setup:} Select algorithm, configure time quantum, manage processes (add, load sample, clear, delete), and validate inputs.
+    \item \textbf{Real-Time Execution:} Step through ticks with 1x / 1.5x / 2x playback speed, Pause / Resume, Skip to Results, live status cards, animated Gantt chart, and 5 live KPI cards.
+    \item \textbf{Results \& Comparison:} Selected Run tab with final KPIs and per-process breakdown table; Compare All Algorithms tab with side-by-side comparison, green highlighting on lowest Avg TAT and Avg WT, and double-click-to-simulate.
+\end{enumerate}
+
+\subsection{Animated Tick-by-Tick Visualization}
+The application visualizes each simulation as a color-coded Gantt chart that updates live as the CPU executes each tick. IDLE intervals are shown with hatching. A live execution cursor tracks the current tick on the timeline.
+
+\subsection{Live Performance Metrics}
+Five live KPI cards are updated every tick during playback:
+\begin{itemize}[leftmargin=*]
+    \item Average Completion Time (Avg CT)
+    \item Average Turnaround Time (Avg TAT)
+    \item Average Waiting Time (Avg WT)
+    \item Average Response Time (Avg RT)
+    \item CPU Utilization percentage
+\end{itemize}
+
+\subsection{Event Dispatcher Log}
+A live event log displays arrivals, CPU allocations, preemptions, quantum expirations, and completions with timestamps. Context switches are counted and displayed.
+
+\subsection{Side-by-Side Algorithm Comparison}
+The Compare All Algorithms tab runs all six algorithms on the same workload and displays results in a table. The lowest Average TAT and Average WT are highlighted in green. A live Round Robin quantum spinbox updates the RR row immediately. Double-clicking any algorithm row jumps straight into simulating it.
+
+\subsection{Process Management}
+Users can add processes manually, load a predefined sample set, clear all processes, or delete individual rows. Each process requires a PID, arrival time, burst time, and priority.
+
+\subsection{Input Validation}
+The application validates user inputs: PIDs must be unique, arrival times non-negative, burst times at least 1, and at least one process must be present before execution. Validation errors are displayed in a red banner.
+
+\subsection{Cross-Platform Distribution}
+PyInstaller build scripts are provided for Linux, macOS, and Windows to produce standalone distributable executables. GitHub Actions enables automated Windows builds.
+
+\subsection{Unit Testing}
+Unit tests in \texttt{tests/test\_algorithms.py} cover all six algorithms, idle-gap handling, deterministic tie-breaking, tick-snapshot consistency, and input immutability.

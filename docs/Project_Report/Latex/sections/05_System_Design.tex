@@ -1,0 +1,196 @@
+% ============================================================
+% CHAPTER 5 | SYSTEM DESIGN AND METHODOLOGY
+% ============================================================
+\section{System Design and Methodology}
+
+\subsection{Overall System Architecture}
+The system follows a layered, decoupled architecture with a pure-Python simulation core and a Qt-based presentation layer:
+
+\begin{figure}[H]
+\centering
+\begin{mermaid}[height=0.75\textheight]
+flowchart TD
+
+    subgraph group_app["Desktop workflow"]
+        node_entry["Application entry<br/>[main.py]"]
+        node_window["Workflow coordinator<br/>[main_window.py]"]
+        node_setup["Process setup<br/>[setup_page.py]"]
+        node_results["Results and comparison<br/>[results_page.py]"]
+    end
+
+    subgraph group_simulation["Scheduling engine"]
+        node_engine["Simulation engine<br/>[engine.py]"]
+        node_algorithms["Scheduling policies<br/>[algorithms.py]"]
+        node_models["Simulation data models<br/>[models.py]"]
+    end
+
+    subgraph group_visualization["Playback and display"]
+        node_execution["Tick playback<br/>[execution_page.py]"]
+        node_gantt["Gantt chart<br/>[gantt_widget.py]"]
+        node_kpi["KPI cards<br/>[kpi_card.py]"]
+        node_palette["Process colors<br/>[palette.py]"]
+    end
+
+    node_user(("User"))
+
+    node_user -->|"configures"| node_setup
+    node_entry -->|"creates"| node_window
+    node_setup -->|"submits inputs"| node_window
+    node_window -->|"runs simulation"| node_engine
+    node_engine -->|"uses policies"| node_algorithms
+    node_engine -->|"builds results"| node_models
+    node_window -->|"starts playback"| node_execution
+    node_execution -->|"emits completion"| node_window
+    node_window -->|"sets results"| node_results
+    node_results -->|"compares policies"| node_engine
+    node_results -->|"renders timeline"| node_gantt
+    node_results -->|"shows metrics"| node_kpi
+    node_execution -->|"updates chart"| node_gantt
+    node_execution -->|"updates metrics"| node_kpi
+    node_gantt -->|"colors processes"| node_palette
+    node_setup -->|"colors process rows"| node_palette
+
+    classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+    classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+    classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+    classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+    classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+    classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+    classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+    class node_entry,node_window,node_setup,node_results,node_user toneBlue
+    class node_engine,node_algorithms,node_models toneAmber
+    class node_execution,node_gantt,node_kpi,node_palette toneMint
+\end{mermaid}
+\caption{System architecture of the CPU Scheduling Algorithm Simulator --- layered, decoupled design with pure-Python core and Qt-based presentation layer.}
+\label{fig:architecture}
+\end{figure}
+
+The architecture consists of:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Presentation Layer (\texttt{src/ui/}):} \texttt{MainWindow} (window shell, header, 3-step indicator, footer), \texttt{SetupPage} (algorithm/process configuration), \texttt{ExecutionPage} (QTimer playback, live KPIs, animated Gantt), \texttt{ResultsPage} (selected run and compare-all tabs), and reusable widgets (\texttt{GanttWidget}, \texttt{KpiCard}, \texttt{palette}).
+    \item \textbf{Core Layer (\texttt{src/core/}):} \texttt{models.py} (immutable dataclasses), \texttt{algorithms.py} (algorithm enum, labels, flags, natural PID sort), \texttt{engine.py} (tick-by-tick simulation runner and \texttt{compare\_all()}).
+    \item \textbf{Styling Layer (\texttt{src/styles/theme.qss}):} QSS theme defining colors, typography, buttons, tables, tabs, and KPI cards.
+    \item \textbf{Entry Point (\texttt{src/main.py}):} QApplication bootstrap, stylesheet loading, and window launch.
+\end{itemize}
+
+Data flows unidirectionally from the core layer to the UI layer: the engine pre-computes a \texttt{SimulationResult}, and the UI consumes it for playback and display. The UI never mutates engine state.
+
+\subsection{System Workflow}
+The application follows a three-step guided workflow orchestrated by \texttt{MainWindow} using a \texttt{QStackedWidget}:
+
+\begin{figure}[htbp]
+	\centering
+	\begin{mermaid}
+		flowchart LR
+		
+		subgraph Step1["Step 1 --- Setup"]
+		direction TB
+		S1[["Select Algorithm<br/>(FCFS, SJF, SRTF, Priority NP/P, RR)"]]
+		S2[["Configure Time Quantum<br/>(Round Robin only)"]]
+		S3[["Manage Processes<br/>(PID, AT, BT, Priority)"]]
+		S4[["Input Validation"]]
+		end
+		
+		subgraph Step2["Step 2 --- Real-Time Execution"]
+		direction TB
+		E1[["Engine Pre-computes<br/>Tick-by-Tick Simulation"]]
+		E2[["QTimer Playback<br/>(1x / 1.5x / 2x)"]]
+		E3[["Live Status Cards<br/>(CPU, Ready Queue, Event Log)"]]
+		E4[["Animated Gantt Chart<br/>+ 5 Live KPI Cards"]]
+		end
+		
+		subgraph Step3["Step 3 --- Results & Comparison"]
+		direction TB
+		R1[["Selected Run Tab<br/>(Final KPIs, Breakdown Table)"]]
+		R2[["Compare All Algorithms<br/>(Side-by-Side Benchmark)"]]
+		end
+		
+		Step1 --> Step2
+		Step2 --> Step3
+		
+		S1 --> S2 --> S3 --> S4
+		E1 --> E2 --> E3 --> E4
+		R1 --> R2
+		
+		classDef step fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#172554
+		class Step1,Step2,Step3 step
+		classDef node fill:#f8fafc,stroke:#334155,stroke-width:1px,color:#0f172a
+		class S1,S2,S3,S4,E1,E2,E3,E4,R1,R2 node
+	\end{mermaid}
+	\caption{Three-step workflow: Setup $\rightarrow$ Execution $\rightarrow$ Results.}
+	\label{fig:workflow}
+\end{figure}
+
+\textbf{Step 1 --- Setup:} The user selects a scheduling algorithm, configures the time quantum (visible only for Round Robin), and manages processes in an editable table. Each process requires a PID, arrival time (AT), burst time (BT), and priority. Input validation ensures unique PIDs, non-negative arrival times, burst times $\geq$ 1, and at least one process before execution.
+
+\textbf{Step 2 --- Real-Time Execution:} The engine pre-computes the entire tick-by-tick simulation (one \texttt{TickSnapshot} per tick). The UI plays back snapshots using a \texttt{QTimer} at 1x, 1.5x, or 2x speed. Live status cards (\emph{Currently Running on CPU}, \emph{Ready Queue}, \emph{Event Dispatcher Log}), an animated Gantt chart, and five live KPI cards are displayed. Playback can be paused, resumed, stepped, or skipped to results.
+
+\textbf{Step 3 --- Results \& Comparison:} The results page presents two tabs: \emph{Selected Run} (final KPIs, completed Gantt timeline, per-process breakdown table) and \emph{Compare All Algorithms} (side-by-side comparison of all six algorithms with green highlighting on lowest Average TAT and Average WT, live quantum spinbox, double-click-to-simulate).
+
+\subsection{Algorithms and Techniques Used}
+The simulator implements the following algorithms and techniques:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Tick-by-Tick Simulation Engine:} The engine (\texttt{engine.py:run\_simulation}) runs one tick at a time from $t=0$ until all processes complete, merges contiguous Gantt blocks, captures a \texttt{TickSnapshot} after every tick, and returns a \texttt{SimulationResult}.
+    \item \textbf{Engine/UI Decoupling:} The core (\texttt{src/core/}) has zero Qt dependencies and returns plain Python dataclasses. The UI (\texttt{src/ui/}) drives playback over pre-computed results.
+    \item \textbf{Deterministic Tie-Breaking:} Earlier arrival time wins; ties broken by natural PID order.
+    \item \textbf{Round Robin Quantum Management:} Configurable time quantum ($Q \geq 1$); quantum-expired processes are re-queued at the tail; new arrivals join before a quantum-expired process yields.
+    \item \textbf{Priority Semantics:} Lower numeric value = higher priority.
+    \item \textbf{Immutable Data Models:} \texttt{Process}, \texttt{GanttBlock}, \texttt{TickSnapshot}, \texttt{ProcessResult}, and \texttt{SimulationResult} are implemented as frozen/slotted dataclasses.
+\end{itemize}
+
+\subsection{Flowchart}
+\begin{figure}[H]
+\centering
+\begin{mermaid}[height=0.75\textheight]
+flowchart TD
+
+    Start((Start)):::special
+    Arrivals["Identify process arrivals<br/>at current tick t"]:::process
+    IsRR{"Is algorithm<br/>Round Robin?"}:::decision
+    RRQueue["RR: Add arrivals to FIFO queue;<br/>move quantum-expired process<br/>to queue tail"]:::process
+    NonRRQueue["Non-RR: Add arrivals to ready pool;<br/>for preemptive, return running<br/>process to pool"]:::process
+    Select["Select next process per<br/>algorithm policy<br/>(FCFS/SJF/SRTF/Priority/RR)"]:::process
+    Execute["Execute 1 tick:<br/>decrement burst,<br/>record Gantt block"]:::process
+    Completed{"Process<br/>completed?"}:::decision
+    Idle["No ready process:<br/>emit IDLE Gantt block"]:::process
+    Snapshot["Capture TickSnapshot<br/>(clock, running PID, ready<br/>queue, averages, CPU util)"]:::process
+    AllDone{"All processes<br/>completed?"}:::decision
+    End((End)):::special
+
+    Start --> Arrivals
+    Arrivals --> IsRR
+    IsRR -->|Yes| RRQueue
+    IsRR -->|No| NonRRQueue
+    RRQueue --> Select
+    NonRRQueue --> Select
+    Select --> Execute
+    Execute --> Completed
+    Completed -->|No ready| Idle
+    Completed -->|Yes / Continue| Snapshot
+    Idle --> Snapshot
+    Snapshot --> AllDone
+    AllDone -->|No| Execute
+    AllDone -->|Yes| End
+
+    classDef special fill:#f8fafc,stroke:#2563eb,stroke-width:2px,color:#172554
+    classDef process fill:#dcfce7,stroke:#16a34a,stroke-width:1px,color:#14532d
+    classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:1px,color:#78350f
+    class Start,End special
+    class Arrivals,RRQueue,NonRRQueue,Select,Execute,Idle,Snapshot process
+    class IsRR,Completed,AllDone decision
+\end{mermaid}
+\caption{Flowchart of the tick-by-tick simulation engine.}
+\label{fig:flowchart}
+\end{figure}
+
+The simulation engine operates as follows for each tick $t = 0, 1, 2, \dots$ until all processes complete:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Arrivals:} Identify processes whose arrival time equals the current tick $t$.
+    \item \textbf{Queue Management:} Add arrivals to the ready pool or Round Robin queue based on the algorithm.
+    \item \textbf{Selection:} Choose the next process to run according to the algorithm's policy.
+    \item \textbf{Execution:} Execute the selected process for one tick. Record a \texttt{GanttBlock} for $[t, t+1)$.
+    \item \textbf{Idle Handling:} If no process is ready, emit an IDLE \texttt{GanttBlock}.
+    \item \textbf{Snapshot:} Capture a \texttt{TickSnapshot} after each tick.
+    \item \textbf{Termination:} Stop when all processes complete. Compute final aggregate metrics.
+\end{enumerate}

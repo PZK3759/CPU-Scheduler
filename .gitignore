@@ -40,3 +40,35 @@ desktop.ini
 
 # Logs
 *.log
+
+# LaTeX auxiliary & build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lol
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.thm
+*.toc
+*.vrb
+*.xdv
+_minted*/
+docs/Project_Report/Latex/mermaid/
+# Uncomment below if you also want to ignore compiled PDFs
+# *.pdf
+
