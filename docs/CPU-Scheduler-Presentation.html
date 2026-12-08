@@ -274,7 +274,7 @@ dialog::backdrop { background: #06100acc; }
       <section class="slide" id="contents" aria-labelledby="title-contents">
         <header class="enter from-left"><h2 id="title-contents">Presentation overview</h2></header>
         <ol class="contents stagger from-left">
-          <li><button data-jump="workload"><span>03</span> Workload and scheduling policies <span aria-hidden="true">↗</span></button></li>
+          <li><button data-jump="workload"><span>03</span> Workload and scheduling algorithms <span aria-hidden="true">↗</span></button></li>
           <li><button data-jump="setup"><span>05</span> Desktop walkthrough <span aria-hidden="true">↗</span></button></li>
           <li><button data-jump="round-robin"><span>08</span> Results and algorithm comparison <span aria-hidden="true">↗</span></button></li>
           <li><button data-jump="architecture"><span>10</span> Implementation and live demo <span aria-hidden="true">↗</span></button></li>
@@ -285,7 +285,7 @@ dialog::backdrop { background: #06100acc; }
       <section class="slide" id="workload" aria-labelledby="title-workload">
         <header class="enter from-left">
           <h2 id="title-workload">One CPU, four processes</h2>
-          <p class="lead">When several processes are ready, the scheduling policy decides which one runs next</p>
+          <p class="lead">When several processes are ready, the scheduling algorithm decides which one runs next</p>
         </header>
         <div class="split">
           <div class="stack stagger from-left">
@@ -308,7 +308,7 @@ dialog::backdrop { background: #06100acc; }
       </section>
 
       <section class="slide" id="policies" aria-labelledby="title-policies">
-        <header class="enter from-left"><h2 id="title-policies">Six scheduling policies</h2></header>
+        <header class="enter from-left"><h2 id="title-policies">Six scheduling algorithms</h2></header>
         <div class="policies">
           <article class="enter from-left after-heading">
             <h3>Non-preemptive</h3>
@@ -321,7 +321,7 @@ dialog::backdrop { background: #06100acc; }
           </article>
           <article class="enter from-right after-heading">
             <h3>Preemptive</h3>
-            <p class="note">The policy can interrupt a running process.</p>
+            <p class="note">The algorithm can interrupt a running process.</p>
             <dl>
               <dt>Shortest Remaining Time First (SRTF)</dt><dd>Runs the ready process with the least CPU time left.</dd>
               <dt>Priority</dt><dd>A higher-priority arrival can interrupt the running process.</dd>
@@ -329,8 +329,8 @@ dialog::backdrop { background: #06100acc; }
             </dl>
           </article>
         </div>
-        <p class="note">Where policies rank by burst, remaining time, or priority, ties go to the earlier arrival and then the lower natural PID.</p>
-        <template class="notes"><p>Explain that a quantum is the maximum length of one turn while other processes wait. A sole remaining process can run in consecutive turns that merge on the chart.</p><p><a href="../src/core/algorithms.py">Scheduling policies</a> and <a href="../src/core/engine.py">dispatch rules</a></p></template>
+        <p class="note">Where algorithms rank by burst, remaining time, or priority, ties go to the earlier arrival and then the lower natural PID.</p>
+        <template class="notes"><p>Explain that a quantum is the maximum length of one turn while other processes wait. A sole remaining process can run in consecutive turns that merge on the chart.</p><p><a href="../src/core/algorithms.py">Scheduling algorithms</a> and <a href="../src/core/engine.py">dispatch rules</a></p></template>
       </section>
 
       <section class="slide walkthrough" id="setup" aria-labelledby="title-setup">
@@ -374,7 +374,7 @@ dialog::backdrop { background: #06100acc; }
           <ul>
             <li>Read the final averages and CPU utilization.</li>
             <li>Trace any process through the completed timeline.</li>
-            <li>Open Compare All Algorithms to keep the workload fixed across policies.</li>
+            <li>Open Compare All Algorithms to keep the workload fixed across algorithms.</li>
           </ul>
         </div>
         <figure class="enter from-right after-heading">
@@ -418,12 +418,12 @@ dialog::backdrop { background: #06100acc; }
 
       <section class="slide" id="comparison" aria-labelledby="title-comparison">
         <header class="enter from-left">
-          <h2 id="title-comparison">Comparing the six policies</h2>
+          <h2 id="title-comparison">Comparing the six algorithms</h2>
           <p class="lead">Same four processes in every run, with a 2-tick Round Robin quantum</p>
         </header>
         <div class="split benchmark">
           <table class="enter from-left after-heading" aria-label="Mean turnaround, waiting, and response times by algorithm">
-            <thead><tr><th scope="col">Policy</th><th scope="col" class="num">Turnaround</th><th scope="col" class="num">Waiting</th><th scope="col" class="num">Response</th></tr></thead>
+            <thead><tr><th scope="col">Algorithm</th><th scope="col" class="num">Turnaround</th><th scope="col" class="num">Waiting</th><th scope="col" class="num">Response</th></tr></thead>
             <tbody>
               <tr><th scope="row">FCFS</th><td>8.75</td><td>4.50</td><td>4.50</td></tr>
               <tr><th scope="row">SJF</th><td>8.25</td><td>4.00</td><td>4.00</td></tr>
@@ -448,13 +448,13 @@ dialog::backdrop { background: #06100acc; }
           <p class="lead">The engine computes the full run before the PySide6 interface plays it back</p>
         </header>
         <div class="flow stagger from-left">
-          <article><h3>Setup</h3><p>Validates the workload, policy, and quantum before dispatch.</p><code>setup_page.py</code></article>
+          <article><h3>Setup</h3><p>Validates the workload, algorithm, and quantum before dispatch.</p><code>setup_page.py</code></article>
           <span class="arrow" aria-hidden="true">→</span>
           <article><h3>Simulation engine</h3><p>Schedules each tick and builds snapshots, Gantt blocks, and process metrics.</p><code>core/engine.py</code></article>
           <span class="arrow" aria-hidden="true">→</span>
           <article><h3>Desktop UI</h3><p>Uses a QTimer for playback and a QPainter widget for the timeline.</p><code>execution_page.py</code></article>
         </div>
-        <p class="note">The headless test suite covers all six policies, idle gaps, tie-breaking, and snapshot consistency.</p>
+        <p class="note">The headless test suite covers all six algorithms, idle gaps, tie-breaking, and snapshot consistency.</p>
         <template class="notes"><p>Playback speed changes how quickly snapshots appear. The simulated dispatch order and metric values stay the same.</p><p><a href="../tests/test_algorithms.py">Headless scheduling tests</a></p></template>
       </section>
 
